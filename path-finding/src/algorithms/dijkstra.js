@@ -27,8 +27,11 @@ export function dijkstra(grid, startNode, finishNode) {
 function updateUnvisitedNeighbors(node, grid) {
   const unvisitedNeighbors = getUnvisitedNeighbors(node, grid);
   for (const neighbor of unvisitedNeighbors) {
-    neighbor.distance = node.distance + neighbor.cost;
-    neighbor.previousNode = node;
+    const distance = node.distance + neighbor.cost;
+    if (distance < neighbor.distance) {
+      neighbor.distance = distance;
+      neighbor.previousNode = node;
+    }
   }
 }
 
